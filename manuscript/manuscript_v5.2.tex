@@ -1,0 +1,488 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\emergencystretch=3em
+\hypersetup{pdftitle={Efficient and Norm-Minimal Integer Solutions of ax+by=c: Exact Structure, Sharp Agreement Thresholds and a Limit Law},pdfauthor={Mykyta Uzkykh}}
+\pdfstringdefDisableCommands{\def\ell{l}\def\infty{inf}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\hi}{\mathrm{hi}}
+\newcommand{\fr}[1]{\{#1\}}
+\makeatletter\let\inputtable\@@input\makeatother % primitive input works inside tabular
+
+\title{Efficient and Norm-Minimal Integer Solutions of $ax+by=c$:\\ Exact Structure, Sharp Agreement Thresholds and a Limit Law}
+\author{Mykyta Uzkykh\\[2pt]
+\small Kharkiv Private Lyceum ``Kharkiv Collegium'', Kharkiv, Ukraine\\
+\small ORCID: 0009-0001-7704-8083}
+\date{\small Preprint release candidate v5.2, 1 December 2026 --- not peer reviewed, not formally verified}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the linear Diophantine equation $ax+by=c$ with $ab\neq0$ and $g=\gcd(a,b)\mid c$, we study the integer solutions that are efficient (strictly Pareto-optimal) for $(|x|,|y|)$ and their relation to the solutions minimising the $\ell_1$, $\ell_2$ and $\ell_\infty$ norms. Let $k_x,k_y$ be the real parameters at which $x$ and $y$ vanish, $\lo=\min(k_x,k_y)$, $\hi=\max(k_x,k_y)$ and $\rho=|c|/\lcm(a,b)=\hi-\lo$. The efficient parameters are exactly the integers in the open interval $(\lo-\frac{1}{2},\hi+\frac{1}{2})$, so there are $\lceil\fr{\lo-\frac{1}{2}}+\rho\rceil\in\{\lfloor\rho\rfloor+1,\lfloor\rho\rfloor+2\}$ of them; if $\rho$ is rational with a prime-power denominator, this number is determined by $\rho$ alone. Every efficient solution is a weighted-$\ell_2$ and a weighted-$\ell_\infty$ optimum for suitable weights; away from the critical weight ratio $w_x/w_y=|a|/|b|$, weighted $\ell_1$ reaches at most four of them. If two of the $\ell_1$, $\ell_2$, $\ell_\infty$ problems have a common optimal solution (unweighted norms with $|a|\ne|b|$; or weighted $\ell_1$ and $\ell_\infty$ with the same positive weights and unequal scalings $\alpha=w_x|b|/g\neq\beta=w_y|a|/g$), then their real minimisers are less than $\frac{3}{2}$ parameter steps apart; we give explicit bounds in terms of the coefficient ratio and show that $\frac{3}{2}$ is a supremum that is never attained. In a model where $|a|,|b|$ are uniform on $\{1,\dots,N\}$ with $N\to\infty$ and $c$ is uniform in a band of values of $\rho$, we prove a limit law. It gives the density statement $\Pr[\,|P|=\lfloor\rho\rfloor+2\,]\approx\fr\rho$ (false for $\rho$ fixed at an exact rational), and as $\rho\to\infty$ the limiting probabilities that the optimal sets intersect behave like $\frac{2}{3}\rho^{-1/2}$ ($\ell_1,\ell_2$), $\rho^{-1}$ ($\ell_1,\ell_\infty$, and all three) and $3\rho^{-1}$ ($\ell_2,\ell_\infty$). The criterion for a unique efficient solution is equivalent to the ``definitely least'' solutions of Wheeler and Zerger. All stated results were tested against independent exact brute-force oracles; these tests are evidence, not proofs. No result has been formally verified, and the probabilistic proofs await independent expert review.
+\end{abstract}
+
+\noindent\textbf{Keywords:} linear Diophantine equation; Bézout coefficients; minimum-norm integer solution; Pareto optimality; efficient solutions; weighted norms; equidistribution.
+
+\noindent\textbf{MSC 2020:} 11D04 (primary); 90C29, 90C10, 11K06.
+
+%=====================================================================
+\section{Introduction}\label{sec:intro}
+
+The equation $ax+by=c$ is solvable exactly when $g=\gcd(a,b)$ divides $c$, and its solutions form an arithmetic progression on a line \cite{Knuth1997,Shoup2009,Cohen1993}. Applications have to \emph{choose} one solution, usually a small one, and ``small'' depends on the norm. The extended Euclidean algorithm returns Bézout coefficients that are small coordinate-wise \cite{Knuth1997,Shoup2009}, but for a general right-hand side the $\ell_1$, $\ell_2$ and $\ell_\infty$ optima can be far apart.
+
+We answer three questions exactly. \emph{Which solutions are efficient}, i.e.\ cannot be improved in one coordinate without becoming worse in the other? \emph{How many are there?} \emph{When do the usual norms select the same solution?} One parameter, $\rho=|c|/\lcm(a,b)$, governs all three answers, together with the coefficient ratio $r=\min(|a|,|b|)/\max(|a|,|b|)$ and one fractional offset.
+
+\paragraph{Status of the results.} We distinguish six categories.
+\emph{Established facts} (cited): the parametrisation of solutions, convex integer minimisation (Lemma~\ref{lem:convex}), Chebyshev scalarisation.
+\emph{Proved in this paper}: all numbered statements except Lemma~\ref{lem:convex}; full proofs are in Section~\ref{sec:proofs} and Appendix~\ref{app:prob}.
+\emph{Computational observations}: the numerical values and rates in Section~\ref{sec:results} (they support but do not prove anything).
+\emph{Formally verified}: none (a Lean~4 formalisation of some statements exists but has not been compiled).
+\emph{Potentially original} (not found in the sources we could search; never a priority claim): Theorem~\ref{thm:P}, Corollary~\ref{cor:count}, Proposition~\ref{prop:Q}, Corollary~\ref{cor:H}, the $\ell_2$ and $\ell_1$ parts of Theorem~\ref{thm:scal}, Proposition~\ref{prop:wint}, Theorem~\ref{thm:S}, Theorem~\ref{thm:avg}, Theorems~\ref{thm:L} and~\ref{thm:A}.
+\emph{Not new in substance}: Theorem~\ref{thm:univ} restates, for all signs and all $g$, the existence of a ``definitely least'' solution, a notion that according to a secondary source goes back to Levit \cite{Levit1956,SinghRam2024} for $c=1$ and was studied for $c\ge0$ by Wheeler and Zerger \cite{WheelerZerger2023} (Proposition~\ref{prop:WZ}); our addition is the closed form and the norm-agreement interpretation. The $\ell_\infty$ part of Theorem~\ref{thm:scal} is a special case of classical Chebyshev scalarisation \cite{SteuerChoo1983,Ehrgott2000}.
+\emph{Open}: weighted analogues of Theorem~\ref{thm:S} involving $\ell_2$, convergence rates in Theorems~\ref{thm:L}--\ref{thm:A}, the efficient set in a rectangle, and the three-variable case.
+
+\paragraph{Relation to earlier versions.} An earlier, unpublished version stated the efficient set, the scalarisation results, the universal-agreement criterion, the period average and a non-sharp form of Theorem~\ref{thm:S}, together with three conjectures; they are resolved here (Theorem~\ref{thm:S}; Corollaries~\ref{cor:H} and~\ref{cor:L1}; Theorem~\ref{thm:A}). An independent audit of the previous version (v3) found: an incorrect explicit weight threshold in the proof of Theorem~\ref{thm:scal}(b), now corrected (the statement was true); a missing hypothesis $|a|\ne|b|$ in Corollary~\ref{cor:cut}, without which the corollary is false; a missing restriction $n\ge3$ in one extremal family of Theorem~\ref{thm:S}; and incomplete proofs of Lemma~\ref{lem:E}, Theorems~\ref{thm:L}, \ref{thm:A} and Corollary~\ref{cor:L1}, which are now proved in full in Appendix~\ref{app:prob}. Corollary~\ref{cor:L1} is now phrased as a band (density) statement; conditioning on an exact value of $\rho$ is not claimed. A further external audit (Phase~5) led to: a corrected argument for the real $\ell_\infty$ minimiser (an earlier supporting note claimed that the second term dominates for every $\tau<t_\infty$, which is false for $\tau$ far below the breakpoint), explicit unequal-scaling hypotheses in all summaries of Theorem~\ref{thm:S}, explicit treatment of $\rho=0$ and integer endpoints in Theorem~\ref{thm:scal}(b), and clarifications in the proofs of Lemma~\ref{lem:E} and Theorem~\ref{thm:L}. The educational software MATHCRYPT \cite{MATHCRYPT} motivated the study; none of its code is used here.
+
+%=====================================================================
+\section{Related work}\label{sec:related}
+
+\paragraph{Small solutions and Bézout coefficients.} Extended Euclid returns a Bézout pair with $|x|\le|b|/(2g)$, $|y|\le|a|/(2g)$ when neither coefficient divides the other \cite[§4.5.3]{Knuth1997}, \cite{Shoup2009}. Rounding the real minimiser to obtain the Euclidean-norm-minimal solution is folklore, and so is minimisation along the solution line, which is one-dimensional convex integer minimisation. Levit \cite{Levit1956} studied minimal solutions; we could not obtain its full text. A secondary source \cite{SinghRam2024} attributes to it the notion of a \emph{definitely least solution} of $ax+by=1$ (a solution for which both $|x|$ and $|y|$ attain their least possible values), its uniqueness \cite[Theorem~3]{Levit1956}, and the criterion $|x_0|\le b/2$, $|y_0|\le a/2$ \cite[Lemma]{Levit1956}, while Wheeler and Zerger \cite{WheelerZerger2023} describe it as minimising $|x|+|y|$. These descriptions are second-hand; the precise overlap with our Proposition~\ref{prop:norms}, Theorem~\ref{thm:univ} and Proposition~\ref{prop:WZ} could not be checked. In three or more variables, finding shortest gcd multipliers is NP-hard \cite{HavasSeifert1999}, and lattice reduction \cite{LLL1982} gives small multipliers in practice \cite{MajewskiHavas1994,HavasMajewskiMatthews1998}. Integer programming is polynomial in fixed dimension \cite{Lenstra1983} and linear in the plane \cite{EisenbrandLaue2005}; bounded systems are treated with lattice methods \cite{AardalHurkensLenstra2000}, and convex minimisation over $\Z^2$ in \cite{KeijsperPendavingh2011}.
+
+\paragraph{Minimal solutions.} J.~Wheeler and J.~Zerger \cite{WheelerZerger2023} call a solution of $ax+by=c$ (coprime $a,b>0$, $c\ge0$) \emph{definitely least} if $|x|\le b/2$ and $|y|\le a/2$. They prove uniqueness of the coordinate-wise minimal solutions and count, by parity, the $c$ for which a definitely least solution exists. Proposition~\ref{prop:WZ} shows that this notion coincides with $|P|=1$; we checked both of their counting theorems by brute force for all admissible $a,b\le40$ and found no discrepancy. Their parity-based counts of admissible $c$ are results that our criterion does not directly provide. Componentwise-minimal \emph{non-negative} solutions of homogeneous equations are a classical subject \cite{Huet1978,ClausenFortenbacher1989,Pottier1991}. Sissokho \cite{Sissokho2021} studies minimal solutions in the Hilbert-basis sense (non-decomposable non-negative solutions of $\sum a_ix_i=\sum b_jy_j$). That notion differs from ours, and we found no overlap with our theorems.
+
+\paragraph{Multi-objective integer programming.} Efficient points optimising a weighted sum are \emph{supported}; unsupported efficient points exist in integer problems and are reached by weighted Chebyshev scalarisation \cite{SteuerChoo1983,Ehrgott2000}.
+
+\paragraph{Equidistribution.} Equidistribution of modular inverses usually requires Kloosterman-sum bounds. Our band model (Section~\ref{sec:prob}) avoids them, because averaging over an interval of right-hand sides makes the relevant offset exactly equidistributed block by block (Lemma~\ref{lem:E}).
+
+\paragraph{Search protocol and limitations.} We searched the web, arXiv and the zbMATH Open API, and checked bibliographic data through Crossref or the publisher. MathSciNet was not accessible, Google Scholar blocked automated access, and the full text of \cite{Levit1956} could not be obtained (zbMATH withholds its review; JSTOR was not accessible). Novelty is therefore unconfirmed (see the accompanying \texttt{literature/} folder).
+
+%=====================================================================
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $a,b\in\Z\setminus\{0\}$, $g=\gcd(a,b)$, $g\mid c$, $a'=a/g$, $b'=b/g$ (signed), $u=|b'|$, $v=|a'|$. Thus $\gcd(u,v)=1$ and $\lcm(a,b)=g\,uv$. For one solution $(x_0,y_0)$, all solutions are $x(k)=x_0+kb'$, $y(k)=y_0-ka'$ with $k\in\Z$ \cite{Shoup2009}. Put
+\[
+k_x=-x_0/b',\quad k_y=y_0/a',\quad \lo=\min(k_x,k_y),\quad \hi=\max(k_x,k_y),\quad \rho=|c|/\lcm(a,b).
+\]
+Then $|x(k)|=u|k-k_x|$, $|y(k)|=v|k-k_y|$ and $\hi-\lo=\rho$. We write $\fr{t}=t-\lfloor t\rfloor$. Weights $w_x,w_y$ are positive; $\alpha=w_xu$, $\beta=w_yv$, $A=w_xu^2$, $B=w_yv^2$. A norm $N$ on $\R^2$ is \emph{monotone} if $N(x,y)$ depends only on $(|x|,|y|)$ and is non-decreasing in each; it is \emph{strictly monotone} if it is strictly increasing in each. Weighted $\ell_1$ and $\ell_2$ are strictly monotone; weighted $\ell_\infty$ is monotone.
+
+\begin{definition}[Efficiency]\label{def:eff}
+A solution $(x,y)$ is \emph{dominated} if there is a solution $(x',y')$ with $|x'|\le|x|$ and $|y'|\le|y|$, at least one inequality being strict. It is \emph{efficient} if it is not dominated. $P\subset\Z$ denotes the set of parameters $k$ of efficient solutions.
+\end{definition}
+
+\begin{lemma}[Breakpoint arithmetic]\label{lem:P0}
+(a) $k_x\in\frac1u\Z$ and $k_y\in\frac1v\Z$. (b) $\rho=0$ iff $c=0$, and then $k_x=k_y\in\Z$. (c) If $\rho>0$, then $\lo$ and $\hi$ are not both in $\Z+\frac{1}{2}$. (d) If $\rho>0$, distinct $k$ give distinct pairs $(|x(k)|,|y(k)|)$.
+\end{lemma}
+
+\begin{lemma}[Known]\label{lem:convex}
+Let $\varphi:\R\to\R$ be convex with real minimiser set $[t_-,t_+]$. Its integer minimisers form a non-empty integer interval inside $[\lfloor t_-\rfloor,\lceil t_+\rceil]$. On an integer interval $[K_-,K_+]$, the minimum is attained at the clamped candidates.
+\end{lemma}
+
+\begin{proposition}[Weighted $\ell_1,\ell_2,\ell_\infty$ along the line]\label{prop:norms}
+The real minimisers are $t_1=k_x$ if $\alpha>\beta$ and $t_1=k_y$ if $\beta>\alpha$ (the whole segment $[\lo,\hi]$ if $\alpha=\beta$); $t_2=(Ak_x+Bk_y)/(A+B)$; and $t_\infty=(\alpha k_x+\beta k_y)/(\alpha+\beta)$. The integer $\ell_2$ minimisers are the integers nearest to $t_2$. For $w_x=w_y=1$,
+\[\min(x^2+y^2)=\frac{c^2}{a^2+b^2}+(u^2+v^2)\,\delta^2,\qquad\delta=\operatorname{dist}(t_2,\Z).\]
+The integer $\ell_\infty$ minimisers, and the $\ell_1$ minimisers when $\alpha\ne\beta$, are one or two consecutive integers in $\{\lfloor t\rfloor,\lceil t\rceil\}$ with $t=t_\infty$ or $t=t_1$ respectively.
+\end{proposition}
+
+\paragraph{Oriented coordinates.} Fix one of the three objectives. Its coordinate scalings are $(\alpha,\beta)$ for $\ell_1$ and $\ell_\infty$, and $(\sqrt A,\sqrt B)$ for $\ell_2$. Let $l\ge s>0$ be these scalings in decreasing order and put $r=s/l\in(0,1]$. Let $k_\star$ be the breakpoint carrying the larger scaling $l$ (the \emph{dominant} breakpoint), and choose $\sigma=\pm1$ so that $\tau=\sigma(k-k_\star)$ puts the other breakpoint at $+\rho$. Up to a positive factor, the objectives become
+\[
+h_1(\tau)=|\tau|+r|\tau-\rho|,\qquad h_2(\tau)=\tau^2+r^2(\tau-\rho)^2,\qquad h_\infty(\tau)=\max\big(|\tau|,\,r|\tau-\rho|\big),
+\]
+evaluated on the shifted lattice $\Lambda_\theta=\theta+\Z$ with $\theta=\fr{-\sigma k_\star}$. For $r<1$ the real minimisers are
+\begin{equation}\label{eq:tmins}
+t_1=0,\qquad t_2=\frac{r^2\rho}{1+r^2},\qquad t_\infty=\frac{r\rho}{1+r}.
+\end{equation}
+We write $K_1,K_2,K_\infty\subset\Lambda_\theta$ for the sets of lattice minimisers. \emph{Every statement about optimal sets is a statement about $(r,\rho,\theta)$ only.} For $r<1$, Proposition~\ref{prop:norms} gives $K_1\subseteq\{\tau_0,\tau_1\}$, where $\tau_0\le0<\tau_1=\tau_0+1$ are lattice points; $K_2$ consists of the lattice points within $\frac{1}{2}$ of $t_2$; and $K_\infty\subseteq\{p,p+1\}$, where $p\in\Lambda_\theta$ and $p\le t_\infty<p+1$. In the unweighted case the three objectives share the same orientation and the same $r=\min(u,v)/\max(u,v)$ whenever $u\neq v$.
+
+%=====================================================================
+\section{Main results}\label{sec:main}
+
+\subsection{The efficient set}
+
+\begin{theorem}[Exact efficient set]\label{thm:P}
+$P=\Z\cap\big(\lo-\tfrac{1}{2},\ \hi+\tfrac{1}{2}\big)$.
+\end{theorem}
+
+\begin{corollary}[Exact count]\label{cor:count}
+$|P|=\big\lceil\fr{\lo-\tfrac{1}{2}}+\rho\big\rceil=\lfloor\rho\rfloor+\big\lceil\fr{\lo-\tfrac{1}{2}}+\fr{\rho}\big\rceil\in\{\lfloor\rho\rfloor+1,\lfloor\rho\rfloor+2\}$.
+\end{corollary}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.8\linewidth]{figures/fig1_pareto_window_example.pdf}
+\caption{Solutions of $7x+12y=263$ in the $(|x|,|y|)$ plane: the four efficient solutions (Theorem~\ref{thm:P}; $\rho\approx3.13$, $|P|=\lfloor\rho\rfloor+1$) and the positions of the $\ell_1$, $\ell_2$ and $\ell_\infty$ optima.}\label{fig:example}
+\end{figure}
+
+\begin{remark}[Weak efficiency]\label{rem:weak}
+If ``dominated'' is replaced by ``strictly worse in both coordinates than some solution'', the set of weakly efficient parameters is $\Z\cap[\lo-\frac{1}{2},\hi+\frac{1}{2}]$ (closed interval). The two sets differ exactly when $\lo$ or $\hi$ lies in $\Z+\frac{1}{2}$. This happened in 12\,032 of the 83\,252 solvable triples with $|a|,|b|\le15$, $|c|\le60$.
+\end{remark}
+
+\begin{proposition}[Exact rational $\rho$]\label{prop:Q}
+Let $\rho=\mu/q>0$ in lowest terms, let $D_{\lo}\in\{u,v\}$ be the denominator scale of the breakpoint equal to $\lo$ ($u$ if $\lo=k_x$), and let $D_{\hi}$ be the other one. Then $q=q_1q_2$ with $q_1=\gcd(q,D_{\lo})$, $q_2=\gcd(q,D_{\hi})$, and
+\[
+\fr{\lo}=\Big\{\frac{-\mu\,\overline{q_2}}{q_1}\Big\},\qquad \overline{q_2}\equiv q_2^{-1}\pmod{q_1}\quad(\fr\lo=0\text{ if }q_1=1).
+\]
+\end{proposition}
+
+\begin{corollary}[Prime-power denominators]\label{cor:H}
+If $\rho=\mu/q$ in lowest terms with $q$ a prime power (including $q=1$), then $|P|=\lfloor\rho\rfloor+1+[\fr\rho>\frac{1}{2}]$, independently of $a$ and $b$. If $q$ has two coprime factors, $|P|$ may depend on how $q$ splits between $u$ and $v$: for $\rho=\frac{5}{6}$, the choice $u=2,v=3$ gives $|P|=1$, whereas $u=6$, $v=1$ gives $|P|=2$.
+\end{corollary}
+
+\subsection{Scalarisation}
+
+\begin{theorem}[Which efficient solutions do norms find?]\label{thm:scal}
+(a) Every minimiser of a strictly monotone norm lies in $P$; every monotone norm has at least one minimiser in $P$.
+(b) $P$ equals the union, over all positive rational $w_x/w_y$, of the sets of integer weighted-$\ell_2$ minimisers. Every $k\in P$ is also a weighted-$\ell_\infty$ minimiser for suitable rational weights.
+(c) If $\alpha\neq\beta$, the weighted-$\ell_1$ minimisers lie in $\{\lfloor k_x\rfloor,\lceil k_x\rceil\}$ or in $\{\lfloor k_y\rfloor,\lceil k_y\rceil\}$, so off the critical ratio $w_x/w_y=|a|/|b|$ weighted $\ell_1$ reaches at most four efficient solutions. At the critical ratio, every integer of $[\lo,\hi]$ is an $\ell_1$ minimiser.
+\end{theorem}
+
+\begin{proposition}[Weight intervals]\label{prop:wint}
+Let $\rho>0$, $k\in P$, and let $\lambda_\pm=(k\pm\frac{1}{2}-k_y)/(k_x-k_y)$, clipped to $[0,1]$. Then $k$ is \emph{a} weighted-$\ell_2$ minimiser exactly for
+$\frac{w_x}{w_y}=\frac{v^2}{u^2}\frac{\lambda}{1-\lambda}$ with $\lambda\in[\min\lambda_\pm,\max\lambda_\pm]\cap(0,1)$; at the endpoints of this interval it is tied with a neighbour.
+\end{proposition}
+
+\subsection{Agreement of norms}
+
+\begin{theorem}[Sharp thresholds]\label{thm:S}
+Let $0<r<1$ and let $D(r)=\frac{1+r}{2}+\frac{1}{1+r}$, $E(r)=1+\frac r2$, $F(r)=\frac{1}{2}+\frac1{1+r}$.
+\begin{enumerate}
+\item[(i)] (weighted $\ell_1$ and $\ell_\infty$, any positive weights with $\alpha\neq\beta$, $r=\min(\alpha,\beta)/\max(\alpha,\beta)$.) If $K_1\cap K_\infty\neq\emptyset$, then $|t_1-t_\infty|\le D(r)$.
+\item[(ii)] (unweighted, $u\ne v$, $r=\min(u,v)/\max(u,v)$.) If $K_1\cap K_2\ne\emptyset$, then $|t_1-t_2|\le E(r)$; if $K_2\cap K_\infty\ne\emptyset$, then $|t_2-t_\infty|\le F(r)$.
+\item[(iii)] $D,E,F<\frac{3}{2}$ on $(0,1)$. Hence a common optimum of any of the three pairs forces the corresponding real minimisers to be less than $\frac{3}{2}$ apart.
+\item[(iv)] The constant $\frac{3}{2}$ is sharp for each pair and is not attained. The following families have a common optimum:
+\begin{itemize}
+\item $\ell_1,\ell_\infty$: $nx+y=n^2+\frac{(n+1)^2}{2}$, $n\ge3$ odd, with $|t_1-t_\infty|=\frac{3}{2}-\frac{n-1}{2n(n+1)}$;
+\item $\ell_1,\ell_2$: $nx+(n+1)y=3n^2+4n+2$, $n\ge1$, with $|t_1-t_2|=1+\frac{n^2+n}{2n^2+2n+1}-\frac1{n+1}$;
+\item $\ell_2,\ell_\infty$: $nx+y=k_n(n+1)-n$ with $k_n=\big\lfloor\frac{3n^2+1}{2(n-1)}\big\rfloor$, $n\ge2$, with $|t_2-t_\infty|\ge\frac{3}{2}-\frac1{n+1}-\frac{n-1}{n^2+1}$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+In the original coordinates, distances in $\tau$ are distances in the parameter $k$; by Proposition~\ref{prop:norms} and \eqref{eq:tmins}, in the unweighted case $|t_1-t_2|=\rho\frac{s^2}{s^2+l^2}$, $|t_1-t_\infty|=\rho\frac{s}{s+l}$ and $|t_2-t_\infty|=\rho\frac{sl(l-s)}{(s+l)(s^2+l^2)}$ with $s=\min(u,v)$, $l=\max(u,v)$. Since $\min D=\sqrt2$ (at $r=\sqrt2-1$), the bound for $\ell_1,\ell_\infty$ is never below $\sqrt2$. The weighted analogue of part (ii), where the dominant breakpoints of $\ell_2$ and $\ell_1$ or $\ell_\infty$ may differ, is open. Theorem~\ref{thm:S} replaces the sufficient thresholds $\frac{3}{2},\frac{3}{2},2$ of the earlier version by the sharp value $\frac{3}{2}$ for every pair.
+
+\begin{corollary}[Cut-offs]\label{cor:cut}
+Assume $u\neq v$. If $\max(u,v)/\min(u,v)\le R$, then $\ell_1$ and $\ell_2$ have no common optimum when $\rho\ge\frac{3}{2}(1+R^2)$, and $\ell_1$ and $\ell_\infty$ (hence all three norms) have none when $\rho\ge\frac{3}{2}(1+R)$. For coefficients of equal bit length ($R<2$) these cut-offs are $7.5$ and $4.5$. The hypothesis $u\neq v$ cannot be dropped: for $x+y=c$ all three norms share an optimum for every $c\ge0$.
+\end{corollary}
+
+\begin{theorem}[Universal agreement]\label{thm:univ}
+The following are equivalent: (a) some solution is the unique minimiser of every strictly monotone norm; (b) $|P|=1$; (c) $\rho+\fr{\lo-\frac{1}{2}}\le1$.
+\end{theorem}
+
+\begin{proposition}[Definitely least solutions]\label{prop:WZ}
+A solution with $|x|\le u/2$ and $|y|\le v/2$ exists if and only if $|P|=1$. For coprime $a,b>0$ and $c\ge0$, this is the existence of a definitely least solution in the sense of \cite{WheelerZerger2023}.
+\end{proposition}
+
+\subsection{Averages, a limit law and asymptotics}\label{sec:prob}
+
+\begin{theorem}[Period average]\label{thm:avg}
+Fix $a,b$, and let $m=c/g$ run over $uv$ consecutive integers of one sign (zero allowed). The exact average of $|P|-\rho-1$ is $-1/(2u)$ if $u$ is even, $-1/(2v)$ if $v$ is even, and $0$ if $uv$ is odd.
+\end{theorem}
+The hypothesis ``of one sign'' cannot be dropped: in an exhaustive test, 476 of 648 blocks containing both signs violated the formula, while all 1\,296 blocks $[0,uv-1]$ and $[-uv+1,0]$ satisfied it.
+
+\paragraph{The band model $\mathcal M_N(\rho_1,\rho_2)$.} Fix $0\le\rho_1<\rho_2$. Let $(A,B)$ be uniform on $\{1,\dots,N\}^2$, let $\varepsilon_1,\varepsilon_2$ be independent uniform signs (or $\equiv1$), and put $a=\varepsilon_1A$, $b=\varepsilon_2B$, $g=\gcd(A,B)$, $u=B/g$, $v=A/g$. Conditionally on $(a,b)$, let $m$ be uniform on $J_{\Z}=\Z\cap[\rho_1uv,\rho_2uv]$ (if $J_{\Z}=\emptyset$, which has probability tending to $0$, put $m=\lceil\rho_1uv\rceil$), and set $c=gm$. On $\{u\neq v\}$ let $r=\min(u,v)/\max(u,v)$ and let $\theta\in[0,1)$ be the oriented offset of Section~\ref{sec:prelim} (for $m=0$ take $\sigma=1$). Only the limit $N\to\infty$ is taken; statements about $\rho\to\infty$ concern the limiting functions.
+
+\begin{lemma}[Block equidistribution]\label{lem:E}
+Fix coprime $u\neq v$, let $l=\max(u,v)$, $s=\min(u,v)$, and assume $(\rho_2-\rho_1)uv\ge2$. Let $m$ be uniform on $J_{\Z}$. Then $\theta$ depends only on $m\bmod l$, and for every rectangle $B=[\rho_a,\rho_b]\times[\gamma,\delta]\subseteq[\rho_1,\rho_2]\times[0,1)$,
+\[
+\Big|\Pr\big[(\rho,\theta)\in B\big]-\frac{(\rho_b-\rho_a)(\delta-\gamma)}{\rho_2-\rho_1}\Big|\le\frac1l+\frac{6}{(\rho_2-\rho_1)s}.
+\]
+\end{lemma}
+
+\begin{theorem}[Limit law]\label{thm:L}
+Let $\mu$ be the uniform probability measure on $\Omega_0=(0,1)\times[\rho_1,\rho_2]\times[0,1)$. Under $\mathcal M_N(\rho_1,\rho_2)$, $\Pr[u=v]\to0$, and for every Borel set $E\subseteq\Omega_0$ with $\mu(\partial E)=0$,
+\[
+\Pr\big[u\neq v,\ (r,\rho,\theta)\in E\big]\longrightarrow\mu(E)\qquad(N\to\infty).
+\]
+The events $\{|P|=n\}$ and $\{K_p\cap K_q\neq\emptyset\}$ (unweighted norms, $p,q\in\{1,2,\infty\}$), and the event that all three optimal sets intersect, coincide on $\{u\ne v\}$ with events of this form.
+\end{theorem}
+
+\begin{corollary}[Law of $|P|$]\label{cor:L1}
+Under $\mathcal M_N(\rho_1,\rho_2)$, for every interval $I\subseteq[\rho_1,\rho_2]$,
+\[
+\Pr\big[|P|=\lfloor\rho\rfloor+2,\ \rho\in I\big]\longrightarrow\frac{1}{\rho_2-\rho_1}\int_I\fr\rho\,d\rho\qquad(N\to\infty),
+\]
+and $\mathbb E|P|\to\frac{\rho_1+\rho_2}2+1$. This is a statement about $\rho$ averaged over bands; conditioning on an exact value of $\rho$ is \emph{not} claimed, and for exact rational $\rho$ with prime-power denominator the conditional probability is $0$ or $1$ (Corollary~\ref{cor:H}).
+\end{corollary}
+
+For the unweighted norms and $0<r<1$, $\rho>0$, let $\Phi_{pq}(r,\rho)$ be the Lebesgue measure of the set of $\theta\in[0,1)$ for which $K_p\cap K_q\neq\emptyset$ (in oriented coordinates), let $\Phi_{12\infty}$ be defined likewise for the intersection of all three sets, and put $G(\rho)=\int_0^1\Phi(r,\rho)\,dr$. By Theorem~\ref{thm:L}, for every interval $I$ of positive length, the agreement probability under $\mathcal M_N(I)$ tends to $\frac1{|I|}\int_IG(\rho)\,d\rho$; by Lebesgue's differentiation theorem this tends to $G(\rho)$ for almost every $\rho$ as $I$ shrinks to $\rho$ (limits in this order).
+
+\begin{theorem}[Agreement asymptotics]\label{thm:A}
+As $\rho\to\infty$,
+\[
+\sqrt\rho\,G_{12}(\rho)\to\tfrac{2}{3},\qquad \rho\,G_{1\infty}(\rho)\to1,\qquad \rho\,G_{12\infty}(\rho)\to1,\qquad \rho\,G_{2\infty}(\rho)\to3.
+\]
+\end{theorem}
+
+\subsection{Bounded regions}
+
+\begin{theorem}[Counting and optimisation in a rectangle]\label{thm:box}
+Let $X_1\le X_2$, $Y_1\le Y_2$. The parameters of solutions in $[X_1,X_2]\times[Y_1,Y_2]$ form an integer interval $[K_-,K_+]=I_x\cap I_y$, where $I_x=\{k:X_1\le x_0+kb'\le X_2\}$ and $I_y$ is defined similarly; there are $\max(0,K_+-K_-+1)$ of them. For each weighted $\ell_1$, $\ell_2$, $\ell_\infty$ norm, an optimum over the rectangle is obtained by clamping the candidates of Proposition~\ref{prop:norms} to $[K_-,K_+]$.
+\end{theorem}
+
+\begin{proposition}[Degenerate coefficients]\label{prop:degenerate}
+\emph{Unrestricted.} If $c=0$, then $(0,0)$ is the unique optimum of every norm. If $a=0\ne b$ and $b\mid c$, then $x=0$ is the unique weighted-$\ell_1$ and weighted-$\ell_2$ optimum, and the weighted-$\ell_\infty$ optima are the $x$ with $w_x|x|\le w_y|c/b|$.
+\emph{In a rectangle.} If $a=0\ne b$, $b\mid c$ and $c/b\in[Y_1,Y_2]$, the weighted-$\ell_\infty$ optima are the $x\in[X_1,X_2]$ with $w_x|x|\le\max\big(w_x\operatorname{dist}(0,[X_1,X_2]),\,w_y|c/b|\big)$; if $b\nmid c$ or $c/b\notin[Y_1,Y_2]$, there is no feasible solution.
+\end{proposition}
+
+Theorem~\ref{thm:P} does not transfer to rectangles: a rectangle can cut $P$ off, and then the restricted optimum need not be efficient for the unrestricted problem.
+
+%=====================================================================
+\section{Proofs}\label{sec:proofs}
+
+\begin{proof}[Proof of Lemma~\ref{lem:P0}]
+(a) holds by definition. (b) If $c=0$, then $(0,0)$ is a solution with integer parameter $k_x=k_y$. (c) Two half-integers would force $2\mid u$ and $2\mid v$. (d) Equal distance pairs for $k\ne j$ give $k+j=2k_x=2k_y$, hence $\rho=0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:norms}]
+The objectives along the line are $A(t-k_x)^2+B(t-k_y)^2$, $\alpha|t-k_x|+\beta|t-k_y|$ and $\max(\alpha|t-k_x|,\beta|t-k_y|)$, all convex. The first is a parabola with vertex $t_2$. The second has slopes $\pm(\alpha+\beta)$ outside $[\lo,\hi]$ and $\pm(\alpha-\beta)$ inside, so its minimum is at the breakpoint with the larger weight. For the third, let $\rho>0$, say $k_x<k_y$ (the other case is symmetric), and let $t_\infty\in(k_x,k_y)$ be the point where $\alpha(t-k_x)=\beta(k_y-t)$. For $t<t_\infty$, $H(t)\ge\beta|t-k_y|\ge\beta(k_y-t)>\beta(k_y-t_\infty)=H(t_\infty)$; for $t>t_\infty$, $H(t)\ge\alpha|t-k_x|\ge\alpha(t-k_x)>\alpha(t_\infty-k_x)=H(t_\infty)$. Hence $t_\infty$ is the unique real minimiser. (Note that for $t$ far below $k_x$ it is the first term, not the second, that dominates; the argument above does not depend on which term dominates.) The value formula follows from Lagrange's identity $(x_0^2+y_0^2)(a'^2+b'^2)=(a'x_0+b'y_0)^2+(a'y_0-b'x_0)^2$ with $a'x_0+b'y_0=c/g$. Lemma~\ref{lem:convex} gives the integer statements.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:P}]
+Dominance of solutions is dominance of the pairs $(|k-k_x|,|k-k_y|)$, because the factors $u,v$ are positive. If $k\in[\lo,\hi]$, any $j<k$ is strictly farther from $\hi$ and any $j>k$ strictly farther from $\lo$, so $k\in P$. Let $k<\lo$; only some $j>k$ can dominate $k$. If $k>\lo-\frac{1}{2}$, every $j\ge k+1$ satisfies $j-\lo>\frac{1}{2}>\lo-k$, so $k\in P$. If $k\le\lo-\frac{1}{2}$, then $j=k+1$ satisfies $|j-\lo|\le\lo-k$ (because $2k+1\le2\lo$) and $|j-\hi|<\hi-k$ (because $k<\hi-\frac{1}{2}$; equality would need $\rho=0$ and $\lo\notin\Z$, which Lemma~\ref{lem:P0}(b) excludes). So $k\notin P$. The case $k>\hi$ is symmetric.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:count} and Remark~\ref{rem:weak}]
+With $\eta=\lo-\frac{1}{2}$, the number of integers in $(\eta,\eta+\rho+1)$ is $\lceil\fr\eta+\rho\rceil$ (for every real $\eta$, the open interval $(\eta,\eta+L)$ contains $\lceil\fr\eta+L\rceil-1$ integers). Then $\lceil\fr\eta+\rho\rceil=\lfloor\rho\rfloor+\lceil\fr\eta+\fr\rho\rceil$, and $0<\fr\eta+\fr\rho<2$ because $\fr\eta=\fr\rho=0$ would make both $\lo$ and $\hi$ half-integers, which Lemma~\ref{lem:P0}(b),(c) exclude. For the remark, $k<\lo$ is weakly dominated iff some $j$ is strictly closer to both breakpoints; the only candidate is $k+1$, which is strictly closer to $\lo$ iff $k<\lo-\frac{1}{2}$, and then also strictly closer to $\hi$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:Q} and Corollary~\ref{cor:H}]
+We have $\lo\in\frac1{D_{\lo}}\Z$ and $\hi=\lo+\mu/q\in\frac1{D_{\hi}}\Z$. Since $m=\rho uv\in\Z$, $q\mid uv=D_{\lo}D_{\hi}$, and as $\gcd(D_{\lo},D_{\hi})=1$ we get $q=q_1q_2$ with $q_1\mid D_{\lo}$, $q_2\mid D_{\hi}$. The number $x^*=j/q_1$ with $j\equiv-\mu\,\overline{q_2}\pmod{q_1}$ lies in $\frac1{D_{\lo}}\Z$, and $x^*+\frac{\mu}{q}=\frac{jq_2+\mu}{q_1q_2}\in\frac1{q_2}\Z\subseteq\frac1{D_{\hi}}\Z$, because $q_1\mid jq_2+\mu$. If $x,x'$ both satisfy these two memberships, then $x-x'\in\frac1{D_{\lo}}\Z\cap\frac1{D_{\hi}}\Z=\Z$. Hence $\fr\lo=\fr{x^*}$.
+
+If $q$ is a prime power, then $q_1=1$ (so $\fr\lo=0$) or $q_2=1$ (so $\fr{\lo}=\fr{-\rho}$). Insert these values into Corollary~\ref{cor:count}. If $\fr\lo=0$, then $\fr{\lo-\frac{1}{2}}=\frac{1}{2}$ and $|P|=\lfloor\rho\rfloor+\lceil\frac{1}{2}+\fr\rho\rceil$. If $\fr\lo=\fr{-\rho}$, then $\fr{\lo-\frac{1}{2}}+\fr\rho=\fr{\frac{1}{2}-\fr\rho}+\fr\rho$. In both cases the ceiling is $1$ if $\fr\rho\le\frac{1}{2}$ and $2$ if $\fr\rho>\frac{1}{2}$. For $\rho=\frac{5}{6}$, $u=2$, $v=3$: whichever breakpoint is $\lo$, Proposition~\ref{prop:Q} gives $\fr\lo\in\{\frac{1}{2},\frac{2}{3}\}$, and in both cases $\lceil\fr{\lo-\frac{1}{2}}+\frac{5}{6}\rceil=1$. For $u=6$, $v=1$: $\fr\lo\in\{0,\frac{1}{6}\}$, giving $2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:scal}]
+(a) A dominated minimiser of a strictly monotone norm would have a strictly better dominating solution. For a monotone norm, a dominating solution is at least as good, and dominance strictly decreases the integer $|x|+|y|$, so every chain of dominations ends in $P$.
+(b) If $\rho=0$, then $P=\{\lo\}$ with $\lo=\hi=k_x=k_y\in\Z$, and for all strictly positive weights $t_2=t_\infty=\lo$ is an integer, so $\lo$ is the unique weighted-$\ell_2$ and weighted-$\ell_\infty$ minimiser. Let now $\rho>0$. As $w_x/w_y$ ranges over $\mathbb Q_{>0}$, $t_2$ ranges over $\mathbb Q\cap(\lo,\hi)$. An integer is nearest to such a point iff it lies in $(\lo-\frac{1}{2},\hi+\frac{1}{2})$; apply Theorem~\ref{thm:P}. For $\ell_\infty$, every integer $k$ with $\lo<k<\hi$ is reached with the positive rational weights $\alpha=|k-k_y|$, $\beta=|k-k_x|$ (i.e.\ $w_x=\alpha/u$, $w_y=\beta/v$), for which $t_\infty=k$. The remaining elements of $P$ are $\lfloor\lo\rfloor$ when $\fr\lo<\frac{1}{2}$ (this includes the case $\lo\in\Z$, $f=0$) and, symmetrically, $\lceil\hi\rceil$ when $\fr{-\hi}<\frac{1}{2}$. Let $k=\lfloor\lo\rfloor$ with $f=\fr\lo<\frac{1}{2}$, say $\lo=k_y$, and write $H(j)=\max(\alpha|j-k_x|,\beta|j-k_y|)$. For $j\ge k+1$, $H(j)\ge\beta|j-k_y|\ge\beta(1-f)$; for $j\le k-1$ both terms exceed those at $k$, since $k\le k_y\le k_x$. Hence $k$ is a minimiser as soon as $H(k)=\max(\alpha|k-k_x|,\beta f)\le\beta(1-f)$, i.e.\ for every rational ratio $\beta/\alpha\ge|k-k_x|/(1-f)$; this ratio is a positive rational number, also when $f=0$ (an integer endpoint, where the condition reads $\beta/\alpha\ge\rho$). (This threshold is sharp: for $10x+y=-19$, $k=0$, it equals $\frac{20}{9}$. The threshold $\beta(1-2f)>\alpha|k+1-k_x|$ stated in the previous version is wrong; at $\beta/\alpha=2$ it holds, but $k=1$ is the unique minimiser.) The case of $\lceil\hi\rceil$ is symmetric.
+(c) follows from Proposition~\ref{prop:norms}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:wint}]
+$t_2=k_y+\lambda(k_x-k_y)$ with $\lambda=A/(A+B)$, the map $\lambda\mapsto w_x/w_y$ is a monotone bijection $(0,1)\to(0,\infty)$, and $k$ is a minimiser iff $|k-t_2|\le\frac{1}{2}$, with equality exactly at a tie.
+\end{proof}
+
+\begin{lemma}[Local selection rules]\label{lem:S0}
+Let $0<r<1$ and $\rho>0$, in oriented coordinates.
+(a) If $0<\tau_1\le\rho$, then $\tau_1\in K_1$ iff $\tau_1\le\frac{1+r}{2}$, and $\tau_0=\tau_1-1\in K_1$ iff $\tau_1\ge\frac{1+r}{2}$ (so $K_1=\{\tau_0,\tau_1\}$ exactly when $\tau_1=\frac{1+r}{2}$).
+(b) If $p\in\Lambda_\theta$ and $p\le t_\infty<p+1$, then $p\in K_\infty$ iff $t_\infty-p\le\frac1{1+r}$ and $p\ge-\frac{1}{2}$; and $p+1\in K_\infty$ iff $t_\infty-p\ge\frac1{1+r}$ or $p\le-\frac{1}{2}$. In particular $K_\infty=\{p,p+1\}$ exactly when either $t_\infty-p=\frac1{1+r}$ and $p\ge-\frac{1}{2}$, or $p=-\frac{1}{2}$ and $t_\infty-p\le\frac1{1+r}$.
+\end{lemma}
+\begin{proof}
+(a) $h_1(\tau_1)=\tau_1+r(\rho-\tau_1)$ and $h_1(\tau_0)=(1-\tau_1)+r(\rho+1-\tau_1)$, so $h_1(\tau_1)\le h_1(\tau_0)$ iff $\tau_1\le1-\tau_1+r$. Since $K_1\subseteq\{\tau_0,\tau_1\}$, this decides membership.
+(b) For $\tau>t_\infty$, $h_\infty(\tau)=\tau$, because $\tau>r|\tau-\rho|$ on both sides of $\rho$ (as $r<1$); so $h_\infty(p+1)=p+1$. If $p\ge0$, then $p\le r(\rho-p)$ and $h_\infty(p)=r(\rho-p)$, so $h_\infty(p)\le h_\infty(p+1)$ iff $r\rho\le(1+r)p+1$ iff $t_\infty\le p+\frac1{1+r}$. If $p<0$, then $h_\infty(p)=\max(-p,r(\rho-p))$, which is at most $p+1$ iff $p\ge-\frac{1}{2}$ and $t_\infty\le p+\frac1{1+r}$. The statement for $p+1$ is the complementary (non-strict) comparison.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:S}]
+We work in oriented coordinates, where $t_1=0<t_2<t_\infty<\rho$ (note $\frac{r^2}{1+r^2}<\frac{r}{1+r}$ for $r<1$).
+
+(i) Let $\tau$ be a common optimum. If $\tau=\tau_0\le0$, then $\tau_0$ is the element $p$ of $K_\infty$ below $t_\infty$, since $p+1>t_\infty>0$; hence $t_\infty<\tau_0+1\le1$. If $\tau=\tau_1\ge t_\infty$, then $t_\infty\le\tau_1\le1$. If $\tau=\tau_1<t_\infty$, then $\tau_1=p>0$ and $p<\rho$, so Lemma~\ref{lem:S0}(a) gives $p\le\frac{1+r}2$ and Lemma~\ref{lem:S0}(b) gives $t_\infty-p\le\frac1{1+r}$. In all cases $|t_1-t_\infty|=t_\infty\le\max(1,D(r))=D(r)$. For weights, the same computation applies with $l=\max(\alpha,\beta)$ and $s=\min(\alpha,\beta)$, because $\ell_1$ and $\ell_\infty$ use the same pair $(\alpha,\beta)$.
+
+(ii) For $\ell_1,\ell_2$: if the common optimum is $\tau_0\le0$, then $|\tau_0-t_2|\le\frac{1}{2}$ gives $t_2\le\frac{1}{2}$; if it is $\tau_1\ge t_2$, then $t_2\le1$; if $\tau_1<t_2$, then $\tau_1<\rho$, so $\tau_1\le\frac{1+r}2$ by Lemma~\ref{lem:S0}(a), and $t_2\le\tau_1+\frac{1}{2}\le E(r)$. For $\ell_2,\ell_\infty$: if the common optimum is $p+1>t_\infty$, then $t_\infty-t_2<(p+1)-t_2\le\frac{1}{2}$. If it is $p\le t_\infty$, either $p<0$, so that $t_\infty<1$ and $t_\infty-t_2<1$, or $p\ge0$, and then Lemma~\ref{lem:S0}(b) gives $t_\infty-p\le\frac1{1+r}$ while $p\ge t_2-\frac{1}{2}$. Hence $t_\infty-t_2\le F(r)$; note $E,F\ge1$.
+
+(iii) With $y=1+r\in(1,2)$: $D-\frac{3}{2}=\frac{(y-1)(y-2)}{2y}<0$, $E-\frac{3}{2}=\frac{r-1}2<0$ and $F-\frac{3}{2}=\frac{1-y}{y}<0$.
+
+(iv) \emph{$\ell_1,\ell_\infty$.} Let $n\ge3$ be odd ($n=1$ gives $x+y=3$, where $u=v$). The solutions are $x=k$, $y=c-nk$; so $k_x=0$ with scaling $1$ and $k_y=c/n$ with scaling $n$ (dominant). Thus $t_1=c/n$ and $t_\infty=c/(n+1)$ in the parameter $k$. Write $c=qn+j$ with $j=\frac{n+1}2$ and $q=n+j$. The $\ell_1$ value $|k|+|nk-c|$ equals $q+j$ at $k=q$ and $q+1+n-j$ at $k=q+1$, so $q\in K_1$ because $2j\le n+1$. Since $q(n+1)-c=n\ge0$ and $c-(q-1)(n+1)=1$, we have $q-1<t_\infty\le q$; the $\ell_\infty$ values are $\max(q,j)=q$ at $q$ and $\max(q-1,n+j)=q$ at $q-1$, so $q\in K_\infty$. Hence $q\in K_1\cap K_\infty$ and $t_1-t_\infty=\frac{c}{n(n+1)}=\frac{n}{n+1}+\frac{j}{n}=\frac{3}{2}-\frac{n-1}{2n(n+1)}$.
+
+\emph{$\ell_1,\ell_2$.} $(-c,c)$ is a solution, so $k_x=\frac{c}{n+1}=3n+1+\frac1{n+1}$ (dominant, scaling $n+1$) and $k_y=\frac cn=3n+4+\frac2n$. The $\ell_1$ values at $3n+1$ and $3n+2$ are $3n+3$ and $3n+2$, so $K_1=\{3n+2\}$. Next, $t_2=\frac{c(2n+1)}{2n^2+2n+1}=3n+2+\frac{n^2+n}{2n^2+2n+1}$, whose fractional part is below $\frac{1}{2}$, so $K_2=\{3n+2\}$. Finally $t_2-t_1=1+\frac{n^2+n}{2n^2+2n+1}-\frac1{n+1}$.
+
+\emph{$\ell_2,\ell_\infty$.} Again $x=k$, $y=c-nk$, with $t_2=\frac{nc}{n^2+1}$ and $t_\infty=\frac{c}{n+1}$. With $c=k_n(n+1)-n$ we get $t_\infty=k_n-\frac n{n+1}\in(k_n-1,k_n)$, and the $\ell_\infty$ values at $k_n$ and $k_n-1$ are both $k_n$, so $k_n\in K_\infty$. Also $t_2-k_n=\frac{k_n(n-1)-n^2}{n^2+1}$, and the definition of $k_n$ places this in $\big(\frac{1}{2}-\frac{n-1}{n^2+1},\frac{1}{2}\big]$, so $k_n\in K_2$. Then $t_2-t_\infty=(t_2-k_n)+\frac n{n+1}$.
+
+In each family the distance tends to $\frac{3}{2}$, and by (iii) it never equals $\frac{3}{2}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cut}]
+By \eqref{eq:tmins}, $|t_1-t_2|=\rho\frac{r^2}{1+r^2}\ge\frac{3}{2}$ iff $\rho\ge\frac{3}{2}(1+r^{-2})$, and $|t_1-t_\infty|=\rho\frac{r}{1+r}\ge\frac{3}{2}$ iff $\rho\ge\frac{3}{2}(1+r^{-1})$. Use $r^{-1}\le R$ and Theorem~\ref{thm:S}(iii); the hypothesis $u\ne v$ is needed because Theorem~\ref{thm:S} assumes $r<1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:univ} and Proposition~\ref{prop:WZ}]
+(b)$\Rightarrow$(a) by Theorem~\ref{thm:scal}(a). (a)$\Rightarrow$(b): if $|P|\ge2$, then by Theorem~\ref{thm:scal}(b) two weighted-$\ell_2$ norms have different minimisers. (b)$\Leftrightarrow$(c) by Corollary~\ref{cor:count}. For Proposition~\ref{prop:WZ}: $|x(k)|\le u/2$ iff $|k-k_x|\le\frac{1}{2}$, and likewise for $y$, so such a $k$ exists iff $[\lo,\hi]\subseteq[k-\frac{1}{2},k+\frac{1}{2}]$ for some integer $k$. This holds iff the open interval $(\lo-\frac{1}{2},\hi+\frac{1}{2})$ contains exactly one integer, i.e.\ iff $|P|=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:avg}]
+By Theorem~\ref{thm:P}, $|P|-\rho-1=\fr{\lo-\frac{1}{2}}+\fr{-\hi-\frac{1}{2}}-1$. For fixed signs of $a,b$ and of $m$ (zero included), the breakpoint equal to $\lo$ is the same throughout the block. Say it is $k_x$; then $\fr{k_x}$ depends only on $m\bmod u$, and $m\mapsto x_0\bmod u$ is a bijection, because $a'x_0\equiv m\pmod{b'}$. Hence over $uv$ consecutive $m$, $\fr{\lo-\frac{1}{2}}$ runs uniformly over $\{\fr{j/u-\frac{1}{2}}:0\le j<u\}$, a set with mean $\frac{u-1}{2u}$ if $u$ is even and $\frac{1}{2}$ if $u$ is odd. The same holds for $\hi$ with $v$, and $u$, $v$ are not both even. (Note that $m=0$ gives $\lo=\hi\in\Z$, $|P|=1$, and the identity holds with value $0$.)
+\end{proof}
+
+\paragraph{Lemma~\ref{lem:E}, Theorems~\ref{thm:L} and~\ref{thm:A}, Corollary~\ref{cor:L1}.} Complete proofs are given in Appendix~\ref{app:prob}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:box} and Proposition~\ref{prop:degenerate}]
+The constraint $X_1\le x_0+kb'\le X_2$ is one ceiling and one floor division in $k$, and similarly for $y$; the rest is Lemma~\ref{lem:convex} applied to the convex objectives of Proposition~\ref{prop:norms}. In the degenerate case $a=0\ne b$, the solutions are $(x,c/b)$ for all $x$, which requires $b\mid c$ and, in a rectangle, $c/b\in[Y_1,Y_2]$; the stated optima follow directly from the definitions of the norms.
+\end{proof}
+
+%=====================================================================
+\section{Computational verification methodology}\label{sec:method}
+
+\paragraph{Oracles.} All tests compare the statements with brute-force \emph{oracles} that do not use the formulas under test. The Phase~4 Python oracle uses only divisibility, the classical description of the solution set as one arithmetic progression, and direct evaluation of objectives with exact integers and rationals (\texttt{fractions.Fraction}). Its search windows are certified as follows.
+(i) Efficient set: let $Y_0$ be the least $|y|$ over all solutions (found by scanning $y=0,\pm1,\dots$, at most $|a|/g$ steps) and $X_0$ the least $|x|$ among solutions with $|y|=Y_0$; a solution with $|x|>X_0$ is dominated by that solution, so the efficient set lies in $\{|x|\le X_0\}$.
+(ii) Weakly efficient set: the window $|x|\le X_1$, where $X_1$ is the largest $|x|$ among solutions with $|y|=Y_0$; any solution outside it is strictly worse in both coordinates than the solution $(\pm X_0,\pm Y_0)$.
+(iii) Norm minimisers with weights $\ge w_{\min}>0$: if $s_0$ is any solution, every minimiser satisfies $w_{\min}\max(|x|,|y|)\le N(s_0)$ ($\ell_1,\ell_\infty$) or $w_{\min}\max(x^2,y^2)\le N(s_0)$ (squared $\ell_2$).
+For large integers the same oracle finds one solution and the least $|y|$ by modular inversion instead of scanning (cross-checked against the scanning version on all $15\,740$ solvable triples with $|a|,|b|\le9$, $|c|\le30$). Real minimisers for Theorem~\ref{thm:S} are recomputed by vertex enumeration. An earlier, independent JavaScript implementation (Phase~3) reproduces exactly.
+
+\paragraph{Counting convention.} An \emph{instance} is a distinct input tuple $(a,b,c)$; weighted checks are counted per tuple and weight vector. Several statements are checked on each instance; the tables report instances and statement-checks separately, and identical inputs are never counted twice.
+
+\paragraph{Mutation testing.} To test whether the suite detects errors, eleven deliberate faults (``mutants'') were inserted into the implementation of the statements, and a reduced suite was run against each (Table~\ref{tab:mut}).
+
+\paragraph{Environment.} Ubuntu 24.04.5, CPython 3.13.18, NumPy 2.5.3, Node.js 22.23.5; SymPy, SageMath, PARI/GP and Lean were not available. Seeds: $20261130$ and $20261131$ (random campaigns).
+
+%=====================================================================
+\section{Results}\label{sec:results}
+
+\begin{table}[htbp]\centering\small
+\caption{Phase~4 verification campaigns (exact arithmetic, formula-independent oracle). ``Instances'' counts distinct inputs, ``stmts'' the number of distinct statements checked, ``checks'' the statement-instance pairs; ``controls'' are checks designed to fail (Corollary~\ref{cor:cut} without $u\ne v$; Theorem~\ref{thm:avg} on mixed-sign blocks). Per-statement counts are in the supplementary file \texttt{verification/test\_results\_v4.json}.}\label{tab:verif}
+\begin{tabular}{p{6.4cm}rrrrr}\toprule
+campaign & instances & stmts & checks & failures & controls\\\midrule
+\inputtable tables/verification_v4.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Verification.} Table~\ref{tab:verif} summarises the campaigns. No stated result failed. Two control checks fail exactly as predicted: Corollary~\ref{cor:cut} \emph{without} the hypothesis $u\neq v$, and Theorem~\ref{thm:avg} on blocks containing both signs. Theorem~\ref{thm:S} was additionally checked, by a separate oracle with real minimisers from vertex enumeration, on all $1\le a\ne b\le20$, $1\le c\le200$ (signs are irrelevant by symmetry), with weighted $\ell_1/\ell_\infty$ for weights $1..3$, and on the three families for $n\le101$; no bound was exceeded, and the bounds $D$, $E$, $F$ are attained ($42$, $12$ and $14$ times respectively), see Figure~\ref{fig:sharp}.
+
+\begin{table}[htbp]\centering\small
+\caption{Mutation testing: each deliberate fault and the number of failing checks it produced in the reduced suite (a fault is detected if this number is positive).}\label{tab:mut}
+\begin{tabular}{p{9.6cm}r}\toprule
+mutant & failing checks\\\midrule
+\inputtable tables/mutation_v4.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/fig3_sharp_thresholds.pdf}
+\caption{Theorem~\ref{thm:S}: for each coprime pair $u<v\le24$ (with $r=u/v$) and all $m\le14uv$, the largest distance $|t_p-t_q|$ among instances whose optimal sets intersect (markers), and the proved bounds $D,E,F$ (curves). The dashed line is the supremum $\frac{3}{2}$.}\label{fig:sharp}
+\end{figure}
+
+\paragraph{Law of $|P|$.} In the earlier simulation X1 (band design, $2\cdot10^4$ instances per point, Figure~\ref{fig:card}) the share with $|P|=\lfloor\rho\rfloor+2$ follows $\fr\rho$, as Corollary~\ref{cor:L1} predicts in the limit; for 8-bit coefficients it was $0.9$--$2.6$ percentage points lower, consistent with finite-size effects (Theorem~\ref{thm:avg}).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.9\linewidth]{figures/fig2_pareto_cardinality.pdf}
+\caption{Left: $|P|$ against $\rho$ (3000 instances, jittered). Right: share with $|P|=\lfloor\rho\rfloor+2$ against the mean of $\fr\rho$; error bars are 95\% Wilson intervals. Data from the earlier experiment X1.}\label{fig:card}
+\end{figure}
+
+\paragraph{Norm agreement.} Table~\ref{tab:asym} and Figure~\ref{fig:asym} compare the earlier simulation X2, the numerically integrated limit $G$ and the asymptotic formulas. At $\rho=10^8$ the numerically integrated values are $\sqrt\rho\,G_{12}=0.66669$, $\rho G_{1\infty}=\rho G_{12\infty}=1.0000$ and $\rho G_{2\infty}=3.0000$. The observed rate $\sqrt\rho\,G_{12}-\frac{2}{3}\approx0.0279,\,0.0025,\,0.00025,\,0.000025$ at $\rho=10^2,10^4,10^6,10^8$ suggests an $O(\rho^{-1/2})$ correction; this is an observation, not a theorem.
+
+\begin{table}[htbp]\centering\small
+\caption{Probability that optimal sets intersect: simulation X2 (sim.), numerically integrated limit $G$ (lim.), and the asymptotic formula of Theorem~\ref{thm:A} (asy.).}\label{tab:asym}
+\begin{tabular}{r|rrr|rrr|rrr}\toprule
+& \multicolumn{3}{c|}{$\ell_1\,\&\,\ell_2$} & \multicolumn{3}{c|}{all three} & \multicolumn{3}{c}{$\ell_2\,\&\,\ell_\infty$}\\
+$\rho$ & sim. & lim. & $\frac{2}{3}\rho^{-1/2}$ & sim. & lim. & $\rho^{-1}$ & sim. & lim. & $3\rho^{-1}$\\\midrule
+\inputtable tables/asymptotics.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/fig4_agreement_asymptotics.pdf}
+\caption{Agreement probabilities against $\rho$ (log scales): asymptotic formulas of Theorem~\ref{thm:A} (lines), numerically integrated limit (filled markers) and simulation X2 (open markers).}\label{fig:asym}
+\end{figure}
+
+\paragraph{Exact versus floating-point arithmetic.} Rounding $t_2$ computed in IEEE double precision fails once the particular solution exceeds the 53-bit mantissa (Table~\ref{tab:float}); the exact computation costs one extended gcd and $O(1)$ integer divisions.
+
+\begin{table}[htbp]\centering\small
+\caption{Share of instances where a double-precision shortcut fails (earlier experiment X4, $10^4$ instances per row).}\label{tab:float}
+\begin{tabular}{rrrrr}\toprule
+bits & $\ell_2$ optimum wrong & overflow & $|P|$ wrong & overflow\\\midrule
+\inputtable tables/float.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{Limitations}\label{sec:limits}
+\begin{itemize}
+\item \emph{Independent review.} All proofs, including the full proofs of Appendix~\ref{app:prob}, were produced and checked by the same AI-assisted process; no independent human expert has yet checked them.
+\item \emph{Formal verification.} Lean~4 sources for Theorem~\ref{thm:P} (abstract form), Corollary~\ref{cor:count}, Theorem~\ref{thm:univ} (b)$\Leftrightarrow$(c), the parametrisation and the inequalities $D,E,F<\frac{3}{2}$ exist but have \emph{not} been compiled. No result is machine-checked.
+\item \emph{Novelty.} MathSciNet was not consulted and the full text of \cite{Levit1956} was not read; the potentially original results are elementary or intermediate and could appear in sources we could not reach.
+\item \emph{Models.} The limit law concerns the band model; for exact rational $\rho$ it fails (Corollary~\ref{cor:H}), and other coefficient models change the agreement probabilities. No convergence rates are proved.
+\item \emph{Computation.} Tests cover bounded ranges and random samples; they can refute statements but not prove them. Some figures and tables re-use data of earlier experiments (X1, X2, X4), produced by an earlier implementation.
+\end{itemize}
+
+\section{Discussion and open problems}\label{sec:open}
+The two-variable problem has a complete elementary description: the efficient solutions form one explicit integer interval, norms agree exactly when it is a single point, and, under the unequal-scaling hypotheses of Theorem~\ref{thm:S} ($|a|\ne|b|$ for the unweighted norms; $\alpha\ne\beta$ for weighted $\ell_1/\ell_\infty$), two norms can share an optimum only while their real minimisers are less than $\frac{3}{2}$ steps apart. The probabilistic results explain why agreement becomes rare: in the band model the offset $\theta$ is asymptotically uniform, and the constants $\frac{2}{3}$, $1$, $1$, $3$ come from explicit limit profiles. Open problems: (1) convergence rates in Theorems~\ref{thm:L}--\ref{thm:A}, and laws for exact $\rho$ with composite denominators, where equidistribution of modular inverses becomes relevant; (2) sharp thresholds for weighted $\ell_2$ against $\ell_1$ or $\ell_\infty$; (3) the efficient set in a rectangle; (4) a structural theory in three or more variables, where some statements survive (finiteness, Chebyshev reach, uniqueness implies agreement) and others fail (in $2x+3y+5z=30$ the efficient solution $(-1,4,4)$ is not a weighted-$\ell_2$ optimum for any positive weights); shortest gcd multipliers are NP-hard there \cite{HavasSeifert1999}; (5) deriving the counts of Wheeler and Zerger directly from Theorem~\ref{thm:univ}.
+
+\section{Conclusion}\label{sec:conclusion}
+We gave exact descriptions of the efficient solutions of $ax+by=c$, their number, their relation to weighted norm minimisers, sharp thresholds for the agreement of the $\ell_1$, $\ell_2$ and $\ell_\infty$ optima (under unequal scalings), and a limit law with exact asymptotic constants in a random band model. The results were tested against independent exact oracles and mutation tests. They are not yet independently refereed or formally verified.
+
+%=====================================================================
+\appendix
+\section{Proofs of Lemma~\ref{lem:E}, Theorems~\ref{thm:L},~\ref{thm:A} and Corollary~\ref{cor:L1}}\label{app:prob}
+
+Standard facts used: (T1) convergence of distribution functions at all continuity points of a limit in $\R^d$ implies weak convergence; (T2) Portmanteau: if $X_N\Rightarrow X$ and $\Pr[X\in\partial B]=0$ then $\Pr[X_N\in B]\to\Pr[X\in B]$; (T3) dominated convergence; (T4) Fubini--Tonelli (a Borel set in $\R^3$ whose sections in the last coordinate are finite is null) \cite{Billingsley1995}.
+
+\begin{lemma}[Reduction]\label{lem:R}
+On $\{u\ne v\}$, $|P|=\#\big((\theta+\Z)\cap(-\frac{1}{2},\rho+\frac{1}{2})\big)=\lceil\{-\frac{1}{2}-\theta\}+\rho\rceil$, and $K_p\cap K_q\ne\emptyset$ holds iff the lattice minimiser sets of $h_p,h_q$ on $\theta+\Z$ intersect. Hence these events are functions of $(r,\rho,\theta)$.
+\end{lemma}
+\begin{proof}
+$k\mapsto\tau=\sigma(k-k_\star)$ is an isometric bijection $\Z\to\theta+\Z$ mapping $\{k_x,k_y\}$ to $\{0,\rho\}$, hence $(\lo-\frac{1}{2},\hi+\frac{1}{2})$ to $(-\frac{1}{2},\rho+\frac{1}{2})$; apply Theorem~\ref{thm:P}. For real $s_0$ and $L>0$ the interval $(s_0,s_0+L)$ contains $\lceil\fr{s_0}+L\rceil-1$ integers; take $s_0=-\frac{1}{2}-\theta$, $L=\rho+1$. In $\tau$ the unweighted objectives are positive multiples of $h_1,h_2,h_\infty$.
+\end{proof}
+
+\begin{lemma}[Null boundaries]\label{lem:B}
+Let $\mu$ be Lebesgue measure on $\Omega_0$. The sets $\mathcal E_n=\{|P|=n\}$, $\mathcal A_{pq}=\{K_p\cap K_q\ne\emptyset\}$ and $\mathcal A_{12\infty}$, viewed in $\Omega_0$ via Lemma~\ref{lem:R}, have $\mu$-null boundaries.
+\end{lemma}
+\begin{proof}
+All lattice minimisers lie within distance $1$ of the real minimisers in $[0,\rho]$, hence among finitely many points $\lambda_n=\theta+n$, $|n|\le\rho_2+5$, which depend continuously on $\theta$ in the interior of $\Omega_0$. Let $Z$ be the union of the zero sets of $\lambda_n+\frac{1}{2}$, $\lambda_n-\rho-\frac{1}{2}$ and of the differences $d^{(p)}_{n,n'}=h_p(\lambda_n)-h_p(\lambda_{n'})$, $n\ne n'$. For fixed $(r,\rho)$ with $0<r<1$, each $\theta$-section of $Z$ is finite: $d^{(2)}_{n,n'}$ is affine in $\theta$ with slope $2(1+r^2)(n-n')\ne0$; $d^{(1)}_{n,n'}$ and $d^{(\infty)}_{n,n'}$ are piecewise affine, and on a piece where both points lie on branches of equal slope they lie on the same branch (the slopes $-(1+r),1-r,1+r$ of $h_1$ and $-1,-r,1$ of $h_\infty$ are pairwise distinct), so the difference is a non-zero constant; on all other pieces the slope is non-zero. By (T4), $\mu(Z)=0$. Off $Z$ and the faces of $\Omega_0$ every comparison among the $\lambda_n$ is strict, hence locally constant, so each minimiser set and each count is locally constant there. Thus all boundaries lie in $Z$ or in the faces, which are null.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:E}]
+Say $u>v$, so $l=u$, $k_\star=k_x=-x_0/b'$ and $|b'|=u$. From $a'x_0+b'y_0=m$ we get $a'x_0\equiv m\pmod u$, so $x_0\bmod u$ is a bijective function of $m\bmod u$, and $\theta=\fr{\sigma x_0/b'}$ (with $\sigma$ constant for $m>0$) depends only on $x_0\bmod u$ and runs once through $\{0,\frac1u,\dots,\frac{u-1}u\}$ as $x_0\bmod u$ runs through $\Z/u$. The case $v>u$ is symmetric. Let $M_B=\{m\in J_{\Z}:\rho\in[\rho_a,\rho_b]\}$, a run of $N_B$ consecutive integers with $|N_B-X|\le1$, $X=(\rho_b-\rho_a)uv$, and let $N_J=\#J_{\Z}$, $|N_J-Y|\le1$, $Y=(\rho_2-\rho_1)uv\ge2$. Split $M_B$ into $\lfloor N_B/l\rfloor$ complete blocks of $l$ consecutive integers and a remainder of $R<l$ integers (the value $m=0$ can occur only when $\rho_1=0$, and then only as the first element of $M_B$; we remove it and split the remaining run, so $m=0$ contributes an error of at most $1$ and $\sigma$ is constant on every block). In a complete block the number of $m$ with $\theta\in[\gamma,\delta]$ equals $\#\{0\le j<l:j/l\in[\gamma,\delta]\}\in[l(\delta-\gamma)-1,\,l(\delta-\gamma)+1]$. Hence the count $C_B$ satisfies $|C_B-N_B(\delta-\gamma)|\le\lfloor N_B/l\rfloor+(l-1)+1\le N_B/l+l$ (complete blocks, remainder, and possibly $m=0$). Degenerate rectangles ($\rho_a=\rho_b$ or $\gamma=\delta$) are included: the counting bounds hold for closed intervals of any length $\ge0$. Dividing by $N_J\ge Y/2$ and using $N_B\le N_J$, $\big|\frac{N_B}{N_J}-\frac XY\big|\le\frac2{N_J}$ and $uv=ls$,
+\[
+\Big|\frac{C_B}{N_J}-\frac XY(\delta-\gamma)\Big|\le\frac1l+\frac{l}{N_J}+\frac{2}{N_J}\le\frac1l+\frac{2}{(\rho_2-\rho_1)s}+\frac{4}{(\rho_2-\rho_1)s},
+\]
+and $X/Y=(\rho_b-\rho_a)/(\rho_2-\rho_1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:L}]
+(a) $\Pr[u=v]=\Pr[A=B]=1/N$. Since $r=\min(A,B)/\max(A,B)$, for $t\in[0,1]$ we have $\Pr[r\le t,A\ne B]=\frac2{N^2}\sum_{B=1}^N\min(B-1,\lfloor tB\rfloor)\to t$.
+(b) $s=\min(A,B)/g\to\infty$ in probability: $\Pr[s\le S]\le\Pr[\min(A,B)\le\varepsilon N]+\Pr[g\ge\varepsilon N/S]\le2\varepsilon+\sum_{d\ge\varepsilon N/S}d^{-2}$, so $\limsup_N\Pr[s\le S]\le2\varepsilon$ for every $\varepsilon>0$. As $l\ge s$ and $Y\ge(\rho_2-\rho_1)s^2$, also $\Pr[Y<2]\to0$.
+(c) For a box $Q=[0,t]\times[\rho_a,\rho_b]\times[\gamma,\delta]$ with $[\rho_a,\rho_b]\subseteq[\rho_1,\rho_2]$, conditioning on $(a,b)$ gives $\Pr[u\ne v,(r,\rho,\theta)\in Q]=\mathbb E\big[\mathbf 1\{r\le t,u\neq v\}\big(\frac{(\rho_b-\rho_a)(\delta-\gamma)}{\rho_2-\rho_1}+\Delta\big)\big]$ with $|\Delta|\le\min\big(1,\frac1l+\frac6{(\rho_2-\rho_1)s}\big)$ on $\{Y\ge2\}$ (Lemma~\ref{lem:E}) and $|\Delta|\le1$ always; by (b), $\mathbb E|\Delta|\to0$. With (a), $\Pr[(r,\rho,\theta)\in Q]\to\mu(Q)$.
+(d) On $\{u=v\}$ the model sets $r=1$, $\theta=0$, so $X_N=(r,\rho,\theta)$ is a random vector in $\R^3$ for every outcome; boundaries are taken in $\R^3$, and the faces $\{r\in\{0,1\}\}$, $\{\theta\in\{0,1\}\}$, $\{\rho\in\{\rho_1,\rho_2\}\}$ are $\mu$-null. These boxes include all joint distribution functions, and $\mu$ has a continuous distribution function, so (T1) gives weak convergence to $\mu$; (T2) gives the claim. The last sentence follows from Lemmas~\ref{lem:R} and~\ref{lem:B}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:L1}]
+By Lemma~\ref{lem:R}, $|P|=\lceil U+\rho\rceil$ with $U=\fr{-\frac{1}{2}-\theta}$, and under $\mu$ the variable $U$ is uniform and independent of $\rho$. Now $\lceil U+\rho\rceil=\lfloor\rho\rfloor+2$ iff $U+\fr\rho>1$, which has $\mu$-probability $\fr\rho$ given $\rho$. The set $\{\rho\in I,\ U+\fr\rho>1\}$ has a null boundary, so Theorem~\ref{thm:L} gives the first claim. Since $|P|\le\rho_2+2$, $\mathbb E|P|$ is a finite sum of terms that converge, with limit $\frac1{\rho_2-\rho_1}\int_{\rho_1}^{\rho_2}(\lfloor\rho\rfloor+1+\fr\rho)\,d\rho$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Write $c_1=\frac{1+r}2$, $c_2=\frac1{1+r}$, $T=t_2$, $W=t_\infty$, and let $\rho\ge1$. In oriented coordinates with $\theta\in(0,1)$ the $\ell_1$ candidates are $\theta$ and $\theta-1$, and by Lemma~\ref{lem:S0}(a) (as $\theta<1\le\rho$) $K_1=\{q\}$ with $q=\theta$ if $\theta<c_1$ and $q=\theta-1$ if $\theta>c_1$; $K_2$ consists of the lattice points within $\frac{1}{2}$ of $T$; and with $p\le W<p+1$, Lemma~\ref{lem:S0}(b) decides $K_\infty\cap\{p,p+1\}$, including $p<0$.
+
+\emph{$\ell_1,\ell_2$.} The case analysis gives the exact formula $\Phi_{12}=|[0,c_1)\cap[T-\frac{1}{2},T+\frac{1}{2}]|+|(c_1,1)\cap[T+\frac{1}{2},T+\frac{3}{2}]|$, a continuous function of $(c_1,T)$. By Theorem~\ref{thm:S}, $\Phi_{12}=0$ when $T\ge\frac{3}{2}$. With $r=x/\sqrt\rho$ we have $T=x^2/(1+x^2/\rho)$, so $\Phi_{12}(x/\sqrt\rho,\rho)=0$ for $x\ge2$ once $\rho\ge3$, and $\sqrt\rho\,G_{12}(\rho)=\int_0^2\Phi_{12}(x/\sqrt\rho,\rho)\,dx$. For fixed $x$, $c_1\to\frac{1}{2}$ and $T\to x^2$, so the integrand tends to $(1-x^2)_+$ (for $T\le\frac{1}{2}$ the two terms are $\frac{1}{2}$ and $\frac{1}{2}-T$; for $\frac{1}{2}<T\le1$ they are $1-T$ and $0$). By (T3), $\sqrt\rho\,G_{12}\to\int_0^1(1-x^2)\,dx=\frac{2}{3}$.
+
+\emph{$\ell_1,\ell_\infty$ and all three.} By Theorem~\ref{thm:S}, $\Phi_{1\infty}=0$ when $W\ge\frac{3}{2}$; with $r=y/\rho$, $W=y/(1+y/\rho)$, so the integrand of $\rho\,G_{1\infty}(\rho)=\int_0^\rho\Phi_{1\infty}(y/\rho,\rho)\,dy$ vanishes for $y\ge2$ once $\rho\ge6$. Fix $y>0$ and $\theta\ne\frac{1}{2}$; as $\rho\to\infty$, $c_1\to\frac{1}{2}^+$, $c_2\to1^-$, $W\to y$, and $q$ becomes the lattice point $q_0\in(-\frac{1}{2},\frac{1}{2})$ nearest to $0$. Agreement means $q\in K_\infty$: either $q=p$, which requires $q\le W<q+1$, $W-q\le c_2$ and $q\ge-\frac{1}{2}$, eventually equivalent to $q_0\le y<q_0+1$ (outside $y-q_0\in\{0,1\}$); or $q=p+1$, which requires $q-1\le W<q$ and ($W-p\ge c_2$ or $p\le-\frac{1}{2}$), where $p=q-1\le-\frac{1}{2}$ always, so eventually equivalent to $y<q_0$. Hence for all but finitely many $\theta$ the agreement indicator converges to $\mathbf 1\{y<q_0+1\}$, and by (T3) in $\theta$, $\Phi_{1\infty}(y/\rho,\rho)\to\min(1,(\frac{3}{2}-y)_+)$; by (T3) in $y$, $\rho\,G_{1\infty}\to\int_0^{3/2}\min(1,\frac{3}{2}-y)\,dy=1$. For all three sets, $\Phi_{12\infty}\le\Phi_{1\infty}$ and $T\to0$, so $K_2$ eventually equals $\{q_0\}$ for almost every $\theta$ and the same limit results.
+
+\emph{$\ell_2,\ell_\infty$.} Here $W-T=\rho g(r)$ with $g(r)=\frac{r(1-r)}{(1+r)(1+r^2)}$. On $(0,\frac{1}{2}]$, $g(r)\ge\frac{4r}{15}$, so by Theorem~\ref{thm:S} the integrand of $\int_0^{\rho/2}\Phi_{2\infty}(y/\rho,\rho)\,dy$ vanishes for $y\ge\frac{45}8$; for fixed $y$, $T\to0$, $K_2$ is eventually $\{q_0\}$ for almost every $\theta$, and the limit is again $\min(1,(\frac{3}{2}-y)_+)$, contributing $1$. On $[\frac{1}{2},1)$, $g(r)\ge\frac{1-r}8$, so with $r=1-z/\rho$ the integrand of $\int_0^{\rho/2}\Phi_{2\infty}(1-z/\rho,\rho)\,dz$ vanishes for $z\ge12$; here $W\ge\rho/3\ge1$, so $p\ge0$, and with $\psi=\fr{W-\theta}$ (uniform) and $d=W-T$ one gets the exact formula $\Phi_{2\infty}=|[0,c_2)\cap[d-\frac{1}{2},d+\frac{1}{2}]|+|(c_2,1)\cap[d+\frac{1}{2},d+\frac{3}{2}]|$. As $\rho\to\infty$, $c_2\to\frac{1}{2}$ and $d\to z/4$, so the integrand tends to $(1-\frac z4)_+$, contributing $\int_0^4(1-\frac z4)\,dz=2$. Altogether $\rho\,G_{2\infty}\to3$.
+\end{proof}
+
+%=====================================================================
+\section*{Data and code availability}
+The accompanying release candidate contains selected Phase 5 verification scripts, raw outputs and manuscript sources. Earlier archives are excluded. The reserved Zenodo DOI is \texttt{10.5281/zenodo.24722266}; it is not registered until publication. The package README describes the scope and limitations of reproduction.
+
+\section*{Author contributions}
+M.~Uzkykh reports selecting the research direction, directing the AI-assisted project, independently reviewing Lemma 17, Theorem 18, Corollary 19 and Theorem 20, and completing a personal review of the manuscript without finding errors. He reports editing the introduction, conclusion, discussion of research significance and material concerning results 18--19, and running research code with AI assistance. Specific independently executed scripts have not been identified. These are author self-reports, not independent verification.
+
+\section*{Declaration of generative AI use}
+Claude generated essentially all initial mathematical statements and proofs, verification code, literature searches and manuscript text, as documented in the Phase 5 report. ChatGPT assisted with preliminary AI audits and editorial preparation of versions 5.1 and 5.2. The author reports studying and reviewing the resulting material. No independent human expert has reviewed the proofs; no result has been formally verified. Computational tests do not replace proofs. Scientific novelty remains unconfirmed.
+
+\bibliographystyle{plainnat}
+\bibliography{references_v5}
+
+\end{document}

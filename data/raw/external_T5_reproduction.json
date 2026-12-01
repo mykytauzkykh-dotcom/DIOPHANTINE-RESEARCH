@@ -1,0 +1,11 @@
+{
+ "instances": 20655,
+ "expected_external_count": 20655,
+ "T5_failures": 0,
+ "C6_failures": 0,
+ "R7_failures": 0,
+ "overlap_with_phase3_js_exhaustive": 20655,
+ "overlap_with_phase4_python_exhaustive": 5103,
+ "new_unique_instances_vs_phase3": 0,
+ "seconds": 0.8
+}

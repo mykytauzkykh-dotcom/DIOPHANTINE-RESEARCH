@@ -1,0 +1,22 @@
+{
+ "A1_counterexample": {
+  "r": "1/2",
+  "rho": "1",
+  "tau": "-10",
+  "|tau|": "10",
+  "r|tau-rho|": "11/2",
+  "second_term_dominates": false
+ },
+ "A1_unique_minimiser_check": {
+  "cases": 633600,
+  "failures": 0
+ },
+ "A4_lemma23": {
+  "a_cases": 27678,
+  "a_failures": 0,
+  "a_tie_cases": 1056,
+  "b_cases": 29073,
+  "b_failures": 0,
+  "b_tie_cases": 1425
+ }
+}

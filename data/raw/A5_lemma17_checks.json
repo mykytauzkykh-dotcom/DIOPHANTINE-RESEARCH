@@ -1,0 +1,6 @@
+{
+ "cases": 29500,
+ "failures": 0,
+ "max_ratio_err_to_bound": 0.29178947368421054,
+ "degenerate_rectangles": 14890
+}

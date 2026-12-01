@@ -1,0 +1,173 @@
+\begin{thebibliography}{22}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aardal et~al.(2000)Aardal, Hurkens, and
+  Lenstra]{AardalHurkensLenstra2000}
+Karen Aardal, Cor A.~J. Hurkens, and Arjen~K. Lenstra.
+\newblock Solving a system of linear {Diophantine} equations with lower and
+  upper bounds on the variables.
+\newblock \emph{Mathematics of Operations Research}, 25\penalty0 (3):\penalty0
+  427--442, 2000.
+\newblock \doi{10.1287/moor.25.3.427.12219}.
+
+\bibitem[Billingsley(1995)]{Billingsley1995}
+Patrick Billingsley.
+\newblock \emph{Probability and Measure}.
+\newblock John Wiley \& Sons, New York, 3rd edition, 1995.
+\newblock ISBN 0-471-00710-2.
+
+\bibitem[Clausen and Fortenbacher(1989)]{ClausenFortenbacher1989}
+Michael Clausen and Albrecht Fortenbacher.
+\newblock Efficient solution of linear {D}iophantine equations.
+\newblock \emph{Journal of Symbolic Computation}, 8\penalty0 (1--2):\penalty0
+  201--216, 1989.
+\newblock \doi{10.1016/S0747-7171(89)80025-2}.
+
+\bibitem[Cohen(1993)]{Cohen1993}
+Henri Cohen.
+\newblock \emph{A Course in Computational Algebraic Number Theory}, volume 138
+  of \emph{Graduate Texts in Mathematics}.
+\newblock Springer, 1993.
+\newblock \doi{10.1007/978-3-662-02945-9}.
+
+\bibitem[Ehrgott(2000)]{Ehrgott2000}
+Matthias Ehrgott.
+\newblock \emph{Multicriteria Optimization}, volume 491 of \emph{Lecture Notes
+  in Economics and Mathematical Systems}.
+\newblock Springer, Berlin, Heidelberg, 2000.
+\newblock \doi{10.1007/978-3-662-22199-0}.
+
+\bibitem[Eisenbrand and Laue(2005)]{EisenbrandLaue2005}
+Friedrich Eisenbrand and S{\"o}ren Laue.
+\newblock A linear algorithm for integer programming in the plane.
+\newblock \emph{Mathematical Programming}, 102\penalty0 (2):\penalty0 249--259,
+  2005.
+\newblock \doi{10.1007/s10107-004-0520-0}.
+
+\bibitem[Havas and Seifert(1999)]{HavasSeifert1999}
+George Havas and Jean-Pierre Seifert.
+\newblock The complexity of the extended {GCD} problem.
+\newblock In \emph{Mathematical Foundations of Computer Science (MFCS 1999)},
+  volume 1672 of \emph{Lecture Notes in Computer Science}, pages 103--113.
+  Springer, 1999.
+\newblock \doi{10.1007/3-540-48340-3_10}.
+
+\bibitem[Havas et~al.(1998)Havas, Majewski, and
+  Matthews]{HavasMajewskiMatthews1998}
+George Havas, Bohdan~S. Majewski, and Keith~R. Matthews.
+\newblock Extended {GCD} and {Hermite} normal form algorithms via lattice basis
+  reduction.
+\newblock \emph{Experimental Mathematics}, 7\penalty0 (2):\penalty0 125--136,
+  1998.
+\newblock \doi{10.1080/10586458.1998.10504362}.
+
+\bibitem[Hendrik W.~Lenstra(1983)]{Lenstra1983}
+Jr. Hendrik W.~Lenstra.
+\newblock Integer programming with a fixed number of variables.
+\newblock \emph{Mathematics of Operations Research}, 8\penalty0 (4):\penalty0
+  538--548, 1983.
+\newblock \doi{10.1287/moor.8.4.538}.
+
+\bibitem[Huet(1978)]{Huet1978}
+G{\'e}rard Huet.
+\newblock An algorithm to generate the basis of solutions to homogeneous linear
+  {D}iophantine equations.
+\newblock \emph{Information Processing Letters}, 7\penalty0 (3):\penalty0
+  144--147, 1978.
+\newblock \doi{10.1016/0020-0190(78)90078-9}.
+
+\bibitem[Keijsper and Pendavingh(2011)]{KeijsperPendavingh2011}
+J.~C.~M. Keijsper and R.~A. Pendavingh.
+\newblock Convex minimization over $\mathbb{Z}^2$.
+\newblock \emph{Operations Research Letters}, 39\penalty0 (1):\penalty0 53--56,
+  2011.
+\newblock \doi{10.1016/j.orl.2010.11.002}.
+
+\bibitem[Knuth(1997)]{Knuth1997}
+Donald~E. Knuth.
+\newblock \emph{The Art of Computer Programming, Volume 2: Seminumerical
+  Algorithms}.
+\newblock Addison-Wesley, Reading, MA, 3rd edition, 1997.
+\newblock ISBN 978-0-201-89684-8.
+
+\bibitem[Lenstra et~al.(1982)Lenstra, Hendrik W.~Lenstra, and
+  Lov{\'a}sz]{LLL1982}
+Arjen~K. Lenstra, Jr. Hendrik W.~Lenstra, and L{\'a}szl{\'o} Lov{\'a}sz.
+\newblock Factoring polynomials with rational coefficients.
+\newblock \emph{Mathematische Annalen}, 261\penalty0 (4):\penalty0 515--534,
+  1982.
+\newblock \doi{10.1007/BF01457454}.
+
+\bibitem[Levit(1956)]{Levit1956}
+R.~J. Levit.
+\newblock A minimum solution of a {Diophantine} equation.
+\newblock \emph{The American Mathematical Monthly}, 63\penalty0 (9):\penalty0
+  646--651, 1956.
+\newblock \doi{10.2307/2310592}.
+\newblock Crossref (30 Nov 2026) gives first page 646 only; end page 651 from
+  the reference list of Wheeler and Zerger (2023). Full text NOT read.
+
+\bibitem[Majewski and Havas(1994)]{MajewskiHavas1994}
+Bohdan~S. Majewski and George Havas.
+\newblock The complexity of greatest common divisor computations.
+\newblock In \emph{Algorithmic Number Theory (ANTS-I)}, volume 877 of
+  \emph{Lecture Notes in Computer Science}, pages 184--193. Springer, 1994.
+\newblock \doi{10.1007/3-540-58691-1_56}.
+
+\bibitem[Pottier(1991)]{Pottier1991}
+Lo{\"\i}c Pottier.
+\newblock Minimal solutions of linear {D}iophantine systems: bounds and
+  algorithms.
+\newblock In \emph{Rewriting Techniques and Applications (RTA 1991)}, volume
+  488 of \emph{Lecture Notes in Computer Science}, pages 162--173. Springer,
+  1991.
+\newblock \doi{10.1007/3-540-53904-2_94}.
+
+\bibitem[Shoup(2009)]{Shoup2009}
+Victor Shoup.
+\newblock \emph{A Computational Introduction to Number Theory and Algebra}.
+\newblock Cambridge University Press, 2nd edition, 2009.
+\newblock \doi{10.1017/CBO9780511814549}.
+
+\bibitem[Singh and Ram(2024)]{SinghRam2024}
+Shubh~N. Singh and Ranjan~K. Ram.
+\newblock On isolated gaps of numerical semigroups of embedding dimension two,
+  2024.
+\newblock arXiv:2406.09848v1; cites Levit (1956), p.~646, Theorem~3 and Lemma.
+
+\bibitem[Sissokho(2021)]{Sissokho2021}
+Papa~A. Sissokho.
+\newblock Geometry of the minimal solutions of a linear {Diophantine} equation.
+\newblock \emph{SIAM Journal on Discrete Mathematics}, 35\penalty0
+  (3):\penalty0 1952--1963, 2021.
+\newblock \doi{10.1137/21M1404417}.
+
+\bibitem[Steuer and Choo(1983)]{SteuerChoo1983}
+Ralph~E. Steuer and Eng-Ung Choo.
+\newblock An interactive weighted {T}chebycheff procedure for multiple
+  objective programming.
+\newblock \emph{Mathematical Programming}, 26\penalty0 (3):\penalty0 326--344,
+  1983.
+\newblock \doi{10.1007/BF02591870}.
+
+\bibitem[Uzkykh(2026)]{MATHCRYPT}
+Mykyta Uzkykh.
+\newblock {MATHCRYPT}: educational software for linear {Diophantine} equations
+  and {RSA}.
+\newblock \url{https://github.com/mykytauzkykh-dotcom/MATHCRYPT}, 2026.
+\newblock Software. Version 6.0.0 as deposited on Zenodo (stated by the
+  author); DOI not re-resolved in Phase 2.
+
+\bibitem[Wheeler and Zerger(2023)]{WheelerZerger2023}
+Jaxon Wheeler and John Zerger.
+\newblock Minimal solutions of linear {Diophantine} equations.
+\newblock \emph{The Pentagon (Kappa Mu Epsilon)}, 82\penalty0 (2):\penalty0
+  4--15, 2023.
+\newblock No DOI found. Verified 30 Nov 2026 from the society PDF
+  \url{https://www.kappamuepsilon.org/Pentagon/Vol_82_Num_2_Spring_2023.pdf}.
+
+\end{thebibliography}

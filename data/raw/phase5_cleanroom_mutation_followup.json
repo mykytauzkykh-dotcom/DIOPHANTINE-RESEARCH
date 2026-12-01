@@ -1,0 +1,29 @@
+{
+ "M10 E(r) replaced by 1 + r/3": {
+  "suite": "exhaustive 0<|a|,|b|<=10, |c|<=50",
+  "killed": true,
+  "failing_checks": 16,
+  "by_statement": {
+   "T12 bound l1/l2": 16
+  },
+  "examples": {
+   "T12 bound l1/l2": [
+    [
+     -3,
+     -1,
+     -35
+    ],
+    [
+     -3,
+     -1,
+     35
+    ],
+    [
+     -3,
+     1,
+     -35
+    ]
+   ]
+  }
+ }
+}

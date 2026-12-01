@@ -1,0 +1,7 @@
+{
+ "integer_endpoint_cases": 69120,
+ "integer_endpoint_failures": 0,
+ "rho0_cases": 2000,
+ "rho0_failures": 0,
+ "examples": []
+}

@@ -1,0 +1,94 @@
+{
+ "baseline (no mutation)": {
+  "failing_checks": 0,
+  "by_statement": {}
+ },
+ "M1 closed window in Theorem 5": {
+  "killed": true,
+  "failing_checks": 2048,
+  "by_statement": {
+   "T5 efficient set": 2048
+  }
+ },
+ "M2 floor instead of ceil in Corollary 6": {
+  "killed": true,
+  "failing_checks": 1936,
+  "by_statement": {
+   "C6 cardinality": 1024,
+   "C6 composite q vs oracle |P|": 912
+  }
+ },
+ "M3 {lo} instead of {lo-1/2} in Corollary 6": {
+  "killed": true,
+  "failing_checks": 7508,
+  "by_statement": {
+   "C6 cardinality": 5372,
+   "C6 composite q vs oracle |P|": 2136
+  }
+ },
+ "M4 strict < instead of <= in Theorem 14": {
+  "killed": true,
+  "failing_checks": 384,
+  "by_statement": {
+   "T14 |P|=1 criterion": 384
+  }
+ },
+ "M5 swapped denominator split in Proposition 8": {
+  "killed": true,
+  "failing_checks": 14680,
+  "by_statement": {
+   "P8 frac(lo) for rational rho": 7696,
+   "P8 vs oracle breakpoint": 6984
+  }
+ },
+ "M6 missing gcd normalisation": {
+  "killed": true,
+  "failing_checks": 17105,
+  "by_statement": {
+   "T5 efficient set": 1144,
+   "C6 cardinality": 1064,
+   "R7 weak efficient set": 1184,
+   "T14 |P|=1 criterion": 240,
+   "P8 frac(lo) for rational rho": 452,
+   "C9 prime-power denominator": 888,
+   "T10b weighted-linf reaches each efficient point": 4235,
+   "T10b/P11 weighted-l2 reaches each efficient point": 3650,
+   "T10c weighted-l1 minimisers in the 4 candidates": 4008,
+   "no exception": 240
+  }
+ },
+ "M7 Phase-3 (wrong) weight threshold in Theorem 10(b) proof (E1)": {
+  "killed": true,
+  "failing_checks": 9699,
+  "by_statement": {
+   "T10b weighted-linf reaches each efficient point": 9159,
+   "no exception": 540
+  }
+ },
+ "M8 sign error in Theorem 16": {
+  "killed": true,
+  "failing_checks": 280,
+  "by_statement": {
+   "T16 period average (one-sign blocks)": 280
+  }
+ },
+ "M9 D(r) lowered by 1/100 in Theorem 12": {
+  "killed": true,
+  "failing_checks": 16,
+  "by_statement": {
+   "T12 bound l1/linf": 16
+  }
+ },
+ "M10 E(r) replaced by 1 + r/3": {
+  "killed": false,
+  "failing_checks": 0,
+  "by_statement": {}
+ },
+ "M11 uniform bound 7/5 instead of 3/2": {
+  "killed": true,
+  "failing_checks": 16,
+  "by_statement": {
+   "T12 bound l1/linf": 16
+  }
+ }
+}
