@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this research, please cite the Zenodo preprint."
+title: "Efficient and Norm-Minimal Integer Solutions of ax + by = c: Exact Structure, Sharp Agreement Thresholds and a Limit Law"
+type: dataset
+authors:
+  - family-names: Uzkykh
+    given-names: Mykyta
+    orcid: "https://orcid.org/0009-0001-7704-8083"
+version: "5.2"
+date-released: "2026-12-01"
+doi: "10.5281/zenodo.24722266"
+url: "https://zenodo.org/records/24722266"
+repository-code: "https://github.com/mykytauzkykh-dotcom/DIOPHANTINE-RESEARCH"
+keywords:
+  - Linear Diophantine equations
+  - Computational number theory
+  - Pareto optimality
+  - Integer optimization
+  - Norm minimization
+  - Equidistribution
+  - Asymptotic analysis
+  - Reproducible research
+license:
+  - CC-BY-4.0
+  - MIT
+preferred-citation:
+  type: unpublished
+  title: "Efficient and Norm-Minimal Integer Solutions of ax + by = c: Exact Structure, Sharp Agreement Thresholds and a Limit Law"
+  authors:
+    - family-names: Uzkykh
+      given-names: Mykyta
+      orcid: "https://orcid.org/0009-0001-7704-8083"
+  year: 2026
+  doi: "10.5281/zenodo.24722266"
+  url: "https://zenodo.org/records/24722266"
+  notes: "Version 5.2. Zenodo preprint. Not peer reviewed."
