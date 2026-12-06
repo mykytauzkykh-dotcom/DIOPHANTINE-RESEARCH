@@ -44,11 +44,7 @@ The Zenodo release includes:
 
 This manuscript has not been peer reviewed or formally verified. Scientific novelty remains unconfirmed. Independent mathematical review is welcome.
 
-## AI Transparency
 
-Generative AI, including Claude and ChatGPT, contributed substantially to mathematical development, computational implementation, verification, and manuscript preparation.
-
-The author reports having personally reviewed the mathematical arguments and computational results.
 
 ## Licensing
 
